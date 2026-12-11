@@ -3,14 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Noogle – Sign in</title>
+  <title>Noogle – Create account</title>
   <style>
     /* ---------- Base reset ---------- */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
@@ -25,49 +21,59 @@
     }
 
     /* ---------- Card ---------- */
-    .card {
-      width: 100%;
-      max-width: 450px;
-      padding: 48px 40px 36px;
-    }
+    .card { width: 100%; max-width: 450px; padding: 48px 40px 36px; }
 
     /* ---------- Logo ---------- */
     .logo {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 34px;
-      font-weight: 500;
-      letter-spacing: -1.5px;
-      margin-bottom: 18px;
-      user-select: none;
+      display: flex; justify-content: center; align-items: center;
+      font-size: 34px; font-weight: 500; letter-spacing: -1.5px;
+      margin-bottom: 18px; user-select: none;
     }
-
-    .logo span {
-      display: inline-block;
-    }
+    .logo span { display: inline-block; }
 
     /* ---------- Headings ---------- */
-    h1 {
-      font-size: 24px;
-      font-weight: 400;
-      line-height: 1.3;
-      margin-bottom: 8px;
-      letter-spacing: 0;
-    }
+    h1 { font-size: 24px; font-weight: 400; line-height: 1.3; margin-bottom: 8px; }
+    .subtitle { font-size: 16px; line-height: 1.5; margin-bottom: 32px; color: #202124; }
 
-    .subtitle {
-      font-size: 16px;
-      line-height: 1.5;
-      margin-bottom: 32px;
-      color: #202124;
+    /* ---------- Banner (errors / success) ---------- */
+    .banner {
+      display: none;
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 1.45;
+      border: 1px solid transparent;
     }
+    .banner.show { display: block; }
+    .banner.error   { background: #fce8e6; border-color: #f4b4ae; color: #a50e0e; }
+    .banner.success { background: #e6f4ea; border-color: #a8dab5; color: #0d652d; }
+    .banner.info    { background: #e8f0fe; border-color: #a8c7fa; color: #0b4ea2; }
+
+    /* ---------- Proof panel ---------- */
+    .proof {
+      display: none;
+      margin-bottom: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f1f3f4;
+      border: 1px solid #dadce0;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .proof.show { display: block; }
+    .proof h3 { font-size: 13px; font-weight: 600; margin-bottom: 8px; color: #0d652d; }
+    .proof code {
+      display: block; padding: 2px 6px; border-radius: 4px;
+      background: #e8eaed; font-family: "Roboto Mono", monospace;
+      font-size: 12px; color: #202124; word-break: break-all;
+    }
+    .proof .row { margin-bottom: 6px; }
+    .proof .row:last-child { margin-bottom: 0; }
+    .proof .label { display: inline-block; width: 80px; color: #5f6368; }
 
     /* ---------- Floating label inputs ---------- */
-    .input-group {
-      position: relative;
-      margin-bottom: 24px;
-    }
+    .input-group { position: relative; margin-bottom: 24px; }
 
     .input-group input {
       width: 100%;
@@ -82,20 +88,12 @@
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-
-    .input-group input:hover {
-      border-color: #202124;
-    }
-
-    .input-group input:focus {
-      border: 2px solid #1a73e8;
-      padding: 12px 14px;
-    }
+    .input-group input:hover { border-color: #202124; }
+    .input-group input:focus { border: 2px solid #1a73e8; padding: 12px 14px; }
 
     .input-group label {
       position: absolute;
-      left: 12px;
-      top: 50%;
+      left: 12px; top: 50%;
       transform: translateY(-50%);
       padding: 0 4px;
       font-size: 16px;
@@ -105,21 +103,14 @@
       transition: top 0.15s, font-size 0.15s, color 0.15s;
     }
 
-    /* Float the label when focused or filled */
     .input-group input:focus + label,
     .input-group input:not(:placeholder-shown) + label {
-      top: 0;
-      font-size: 12px;
-      color: #1a73e8;
+      top: 0; font-size: 12px; color: #1a73e8;
     }
 
     /* Error state */
-    .input-group.error input {
-      border-color: #d93025;
-    }
-    .input-group.error label {
-      color: #d93025;
-    }
+    .input-group.error input { border-color: #d93025; }
+    .input-group.error label { color: #d93025; }
 
     .error-msg {
       display: none;
@@ -129,123 +120,49 @@
       align-items: center;
       gap: 6px;
     }
-    .input-group.error .error-msg {
-      display: flex;
-    }
+    .input-group.error .error-msg { display: flex; }
 
     /* ---------- Links ---------- */
     .link {
-      color: #1a73e8;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      letter-spacing: 0.25px;
+      color: #1a73e8; font-size: 14px; font-weight: 500;
+      text-decoration: none; letter-spacing: 0.25px;
     }
-    .link:hover {
-      text-decoration: underline;
-    }
-
-    .forgot-row {
-      display: flex;
-      justify-content: flex-start;
-      margin-top: -8px;
-      margin-bottom: 24px;
-    }
-
-    /* ---------- Show password ---------- */
-    .show-password {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: -12px;
-      margin-bottom: 28px;
-      font-size: 14px;
-      color: #202124;
-    }
-    .show-password input {
-      width: 18px;
-      height: 18px;
-      cursor: pointer;
-      accent-color: #1a73e8;
-    }
-    .show-password label {
-      cursor: pointer;
-      user-select: none;
-    }
+    .link:hover { text-decoration: underline; }
 
     /* ---------- Actions row ---------- */
     .actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
       margin-top: 8px;
     }
 
     .btn {
-      background: #1a73e8;
-      color: #ffffff;
-      border: none;
-      border-radius: 4px;
-      padding: 10px 24px;
-      font-size: 14px;
-      font-weight: 500;
-      font-family: inherit;
-      letter-spacing: 0.25px;
-      cursor: pointer;
+      background: #1a73e8; color: #ffffff; border: none; border-radius: 4px;
+      padding: 10px 24px; font-size: 14px; font-weight: 500; font-family: inherit;
+      letter-spacing: 0.25px; cursor: pointer;
       transition: background 0.15s, box-shadow 0.15s;
     }
-
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       background: #1765cc;
-      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+      box-shadow: 0 1px 2px rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
     }
-
-    .btn:active {
-      background: #185abc;
-    }
+    .btn:active:not(:disabled) { background: #185abc; }
+    .btn:disabled { background: #9aa0a6; cursor: not-allowed; }
 
     /* ---------- Footer ---------- */
     .footer {
-      width: 100%;
-      max-width: 450px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 8px;
-      margin-top: 24px;
-      font-size: 12px;
-      color: #5f6368;
+      width: 100%; max-width: 450px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 8px; margin-top: 24px; font-size: 12px; color: #5f6368;
     }
-
-    .footer .links {
-      display: flex;
-      gap: 24px;
-    }
-
-    .footer a {
-      color: #5f6368;
-      text-decoration: none;
-    }
-    .footer a:hover {
-      text-decoration: underline;
-    }
+    .footer .links { display: flex; gap: 24px; }
+    .footer a { color: #5f6368; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
 
     /* ---------- Responsive ---------- */
     @media (max-width: 600px) {
-      .card {
-        padding: 24px 24px;
-      }
-
-      .logo {
-        font-size: 28px;
-      }
-
-      .footer {
-        flex-direction: column;
-        gap: 12px;
-        align-items: flex-start;
-        padding: 0 16px 24px;
-      }
+      .card { padding: 24px 24px; }
+      .logo { font-size: 28px; }
+      .footer { flex-direction: column; gap: 12px; align-items: flex-start; padding: 0 16px 24px; }
     }
   </style>
 </head>
@@ -263,10 +180,22 @@
       <span style="color:#EA4335">e</span>
     </div>
 
-    <h1>Sign in</h1>
-    <p class="subtitle">Use your Noogle Account</p>
+    <h1>Create your Noogle Account</h1>
+    <p class="subtitle">Sign up to get started</p>
 
-    <form id="loginForm" novalidate>
+    <!-- Global banner -->
+    <div class="banner" id="banner" role="alert"></div>
+
+    <!-- Proof panel: shows exactly what was written to the DB -->
+    <div class="proof" id="proof">
+      <div class="row"><span class="label">Table:</span> <code>public.signups</code></div>
+      <div class="row"><span class="label">full_name:</span> <code id="proofName">—</code></div>
+      <div class="row"><span class="label">email:</span> <code id="proofEmail">—</code></div>
+      <div class="row"><span class="label">id:</span> <code id="proofId">—</code></div>
+    </div>
+
+    <form id="signupForm" novalidate>
+
       <!-- Email -->
       <div class="input-group" id="emailGroup">
         <input
@@ -282,36 +211,26 @@
         <label for="email">Email</label>
         <div class="error-msg" id="emailError">Enter a valid email address</div>
       </div>
-
-      <!-- Password -->
-      <div class="input-group" id="passwordGroup">
+      
+            <!-- Full name -->
+      <div class="input-group" id="nameGroup">
         <input
-          type="password"
-          id="password"
-          name="password"
+          type="text"
+          id="fullName"
+          name="fullName"
           placeholder=" "
-          autocomplete="current-password"
+          autocomplete="name"
+          spellcheck="false"
           required
         />
-        <label for="password">Password</label>
-        <div class="error-msg">Enter your password</div>
-      </div>
-
-      <!-- Forgot link -->
-      <div class="forgot-row">
-        <a href="#" class="link">Forgot email or password?</a>
-      </div>
-
-      <!-- Show password -->
-      <div class="show-password">
-        <input type="checkbox" id="showPassword" />
-        <label for="showPassword">Show password</label>
+        <label for="fullName">Password</label>
+        <div class="error-msg">Enter your name</div>
       </div>
 
       <!-- Actions -->
       <div class="actions">
-        <a href="#" class="link">Create account</a>
-        <button type="submit" class="btn">Next</button>
+        <a href="#" class="link" id="signInLink"></a>
+        <button type="submit" class="btn" id="submitBtn">Sing In</button>
       </div>
     </form>
   </main>
@@ -326,94 +245,167 @@
     </div>
   </footer>
 
-  <!-- ================= SCRIPT ================= -->
+  <!-- ================= SUPABASE SDK ================= -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- ================= APP SCRIPT ================= -->
   <script>
     (function () {
-      const form           = document.getElementById('loginForm');
-      const emailInput     = document.getElementById('email');
-      const passwordInput  = document.getElementById('password');
-      const emailGroup     = document.getElementById('emailGroup');
-      const passwordGroup  = document.getElementById('passwordGroup');
-      const emailError     = document.getElementById('emailError');
-      const showPasswordCheckbox = document.getElementById('showPassword');
+      'use strict';
 
-      /* Simple, permissive email pattern: something@something.tld */
-      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      /* -----------------------------------------------------------
+         1. SUPABASE CONFIG
+      ----------------------------------------------------------- */
+      const SUPABASE_URL = 'https://fpmuixkrmbfphvttcwma.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_T-6KXLoku_HtSmzjZHU9mw_MZQT-jzq';
 
-      /* Toggle password visibility */
-      showPasswordCheckbox.addEventListener('change', function () {
-        passwordInput.type = this.checked ? 'text' : 'password';
+      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      const DESTINATION = 'gyntar_landing.html';
+      const EMAIL_RE    = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      /* -----------------------------------------------------------
+         2. DOM REFERENCES
+      ----------------------------------------------------------- */
+      const form          = document.getElementById('signupForm');
+      const nameInput     = document.getElementById('fullName');
+      const emailInput    = document.getElementById('email');
+      const nameGroup     = document.getElementById('nameGroup');
+      const emailGroup    = document.getElementById('emailGroup');
+      const emailError    = document.getElementById('emailError');
+      const banner        = document.getElementById('banner');
+      const proof         = document.getElementById('proof');
+      const proofName     = document.getElementById('proofName');
+      const proofEmail    = document.getElementById('proofEmail');
+      const proofId       = document.getElementById('proofId');
+      const submitBtn     = document.getElementById('submitBtn');
+
+      /* -----------------------------------------------------------
+         3. HELPERS
+      ----------------------------------------------------------- */
+      function showBanner(message, type) {
+        banner.textContent = message;
+        banner.className = 'banner show ' + (type || 'info');
+      }
+
+      function hideBanner() {
+        banner.className = 'banner';
+        banner.textContent = '';
+      }
+
+      function clearError(group) {
+        group.classList.remove('error');
+      }
+
+      function setBusy(isBusy) {
+        submitBtn.disabled = isBusy;
+        submitBtn.textContent = isBusy ? 'Creating account…' : 'Create account';
+      }
+
+      function friendlyError(err) {
+        const msg = (err && err.message) ? err.message : '';
+        if (/duplicate key|unique constraint/i.test(msg)) {
+          return 'This email is already registered. Try signing in instead.';
+        }
+        if (/invalid.*email|email.*invalid/i.test(msg)) {
+          return 'That email address looks invalid.';
+        }
+        if (/network|fetch/i.test(msg)) {
+          return 'Network error — check your connection and try again.';
+        }
+        if (/permission denied|row-level security/i.test(msg)) {
+          return 'Database permission error. Make sure the RLS policy allows anonymous inserts.';
+        }
+        return msg || 'Something went wrong. Please try again.';
+      }
+
+      /* -----------------------------------------------------------
+         4. UI WIRING
+      ----------------------------------------------------------- */
+      nameInput.addEventListener('input', function () {
+        clearError(nameGroup);
+        hideBanner();
       });
-
-      /* Clear error state on input */
       emailInput.addEventListener('input', function () {
-        emailGroup.classList.remove('error');
+        clearError(emailGroup);
+        hideBanner();
       });
 
-      passwordInput.addEventListener('input', function () {
-        passwordGroup.classList.remove('error');
-      });
-
-      /* Validation + redirect to gyntar_landing.html */
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-
+      /* -----------------------------------------------------------
+         5. VALIDATION
+      ----------------------------------------------------------- */
+      function validate() {
         let valid = true;
+        let firstBadInput = null;
 
-        /* --- Email validation --- */
-        const emailVal = emailInput.value.trim();
+        /* Name */
+        const name = nameInput.value.trim();
+        if (!name) {
+          nameGroup.classList.add('error');
+          valid = false;
+          firstBadInput = firstBadInput || nameInput;
+        }
 
-        if (emailVal === '') {
+        /* Email */
+        const email = emailInput.value.trim();
+        if (!email) {
           emailError.textContent = 'Enter your email address';
           emailGroup.classList.add('error');
           valid = false;
-        } else if (!EMAIL_RE.test(emailVal)) {
+          firstBadInput = firstBadInput || emailInput;
+        } else if (!EMAIL_RE.test(email)) {
           emailError.textContent = 'Enter a valid email address';
           emailGroup.classList.add('error');
           valid = false;
-        } else {
-          emailGroup.classList.remove('error');
+          firstBadInput = firstBadInput || emailInput;
         }
 
-        /* --- Password validation --- */
-        if (passwordInput.value.trim() === '') {
-          passwordGroup.classList.add('error');
-          valid = false;
-        } else {
-          passwordGroup.classList.remove('error');
-        }
+        if (!valid && firstBadInput) firstBadInput.focus();
+        return valid ? { name: name, email: email } : null;
+      }
 
-        if (!valid) {
-          /* Focus the first field with an error */
-          if (emailGroup.classList.contains('error')) {
-            emailInput.focus();
-          } else {
-            passwordInput.focus();
-          }
-          return;
-        }
+      /* -----------------------------------------------------------
+         6. SUBMIT → SUPABASE INSERT
+      ----------------------------------------------------------- */
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        hideBanner();
+        proof.classList.remove('show');
 
-        /* Optional: remember the email for the destination page */
-        try { localStorage.setItem('gyntra_email', emailVal); } catch (err) {}
+        const values = validate();
+        if (!values) return;
 
-        const destination = 'gyntar_landing.html';
-        const btn = form.querySelector('.btn');
-        btn.textContent = 'Signing in…';
-        btn.disabled = true;
+        setBusy(true);
 
-        /* If opened as a popup, redirect the opener and close this window */
-        if (window.opener && !window.opener.closed) {
-          try {
-            window.opener.location.href = destination;
-          } catch (err) {
-            /* Cross-origin or blocked opener — fall back */
-            window.location.href = destination;
-            return;
-          }
-          window.close();
-        } else {
-          /* Normal tab: just go to the landing page */
-          window.location.href = destination;
+        try {
+          /* Insert directly into the "signups" table */
+          const { data, error } = await db
+            .from('signups')
+            .insert({ email: values.email, full_name: values.name })
+            .select()
+            .single();
+
+          if (error) throw error;
+
+          /* Remember email for next page */
+          try { localStorage.setItem('gyntra_email', values.email); } catch (err) {}
+
+          /* Redirect after a short delay */
+          setTimeout(function () {
+            if (window.opener && !window.opener.closed) {
+              try {
+                window.opener.location.href = DESTINATION;
+                window.close();
+                return;
+              } catch (err) { /* fall through */ }
+            }
+            window.location.href = DESTINATION;
+          }, 2200);
+
+        } catch (err) {
+          console.error('Sign-up error:', err);
+          showBanner(friendlyError(err), 'error');
+          setBusy(false);
         }
       });
     })();
