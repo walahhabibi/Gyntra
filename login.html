@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noogle – Sign in</title>
+  <style>
+    /* ---------- Base reset ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: #202124;
+      font-family: "Google Sans", "Product Sans", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Card ---------- */
+    .card {
+      width: 100%;
+      max-width: 450px;
+      padding: 48px 40px 36px;
+    }
+
+    /* ---------- Logo ---------- */
+    .logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 34px;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      margin-bottom: 18px;
+      user-select: none;
+    }
+
+    .logo span {
+      display: inline-block;
+    }
+
+    /* ---------- Headings ---------- */
+    h1 {
+      font-size: 24px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 32px;
+      color: #202124;
+    }
+
+    /* ---------- Floating label inputs ---------- */
+    .input-group {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .input-group input {
+      width: 100%;
+      height: 56px;
+      padding: 13px 15px;
+      font-size: 16px;
+      font-family: inherit;
+      color: #202124;
+      background: transparent;
+      border: 1px solid #dadce0;
+      border-radius: 4px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input-group input:hover {
+      border-color: #202124;
+    }
+
+    .input-group input:focus {
+      border: 2px solid #1a73e8;
+      padding: 12px 14px;
+    }
+
+    .input-group label {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 0 4px;
+      font-size: 16px;
+      color: #5f6368;
+      background: #ffffff;
+      pointer-events: none;
+      transition: top 0.15s, font-size 0.15s, color 0.15s;
+    }
+
+    /* Float the label when focused or filled */
+    .input-group input:focus + label,
+    .input-group input:not(:placeholder-shown) + label {
+      top: 0;
+      font-size: 12px;
+      color: #1a73e8;
+    }
+
+    /* Error state */
+    .input-group.error input {
+      border-color: #d93025;
+    }
+    .input-group.error label {
+      color: #d93025;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #d93025;
+      align-items: center;
+      gap: 6px;
+    }
+    .input-group.error .error-msg {
+      display: flex;
+    }
+
+    /* ---------- Links ---------- */
+    .link {
+      color: #1a73e8;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      letter-spacing: 0.25px;
+    }
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    .forgot-row {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: -8px;
+      margin-bottom: 24px;
+    }
+
+    /* ---------- Show password ---------- */
+    .show-password {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: -12px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      color: #202124;
+    }
+    .show-password input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: #1a73e8;
+    }
+    .show-password label {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* ---------- Actions row ---------- */
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .btn {
+      background: #1a73e8;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      letter-spacing: 0.25px;
+      cursor: pointer;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    .btn:hover {
+      background: #1765cc;
+      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px 1px rgba(60, 64, 67, 0.15);
+    }
+
+    .btn:active {
+      background: #185abc;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      width: 100%;
+      max-width: 450px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #5f6368;
+    }
+
+    .footer .links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer a {
+      color: #5f6368;
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 600px) {
+      .card {
+        padding: 24px 24px;
+      }
+
+      .logo {
+        font-size: 28px;
+      }
+
+      .footer {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 0 16px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= MAIN CARD ================= -->
+  <main class="card">
+    <!-- Noogle logo -->
+    <div class="logo" aria-label="Noogle">
+      <span style="color:#4285F4">N</span>
+      <span style="color:#EA4335">o</span>
+      <span style="color:#FBBC05">o</span>
+      <span style="color:#4285F4">g</span>
+      <span style="color:#34A853">l</span>
+      <span style="color:#EA4335">e</span>
+    </div>
+
+    <h1>Sign in</h1>
+    <p class="subtitle">Use your Noogle Account</p>
+
+    <form id="loginForm" novalidate>
+      <!-- Email -->
+      <div class="input-group" id="emailGroup">
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder=" "
+          autocomplete="email"
+          spellcheck="false"
+          inputmode="email"
+          required
+        />
+        <label for="email">Email</label>
+        <div class="error-msg" id="emailError">Enter a valid email address</div>
+      </div>
+
+      <!-- Password -->
+      <div class="input-group" id="passwordGroup">
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder=" "
+          autocomplete="current-password"
+          required
+        />
+        <label for="password">Password</label>
+        <div class="error-msg">Enter your password</div>
+      </div>
+
+      <!-- Forgot link -->
+      <div class="forgot-row">
+        <a href="#" class="link">Forgot email or password?</a>
+      </div>
+
+      <!-- Show password -->
+      <div class="show-password">
+        <input type="checkbox" id="showPassword" />
+        <label for="showPassword">Show password</label>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <a href="#" class="link">Create account</a>
+        <button type="submit" class="btn">Next</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div>English (United States)</div>
+    <div class="links">
+      <a href="#">Help</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPT ================= -->
+  <script>
+    (function () {
+      const form           = document.getElementById('loginForm');
+      const emailInput     = document.getElementById('email');
+      const passwordInput  = document.getElementById('password');
+      const emailGroup     = document.getElementById('emailGroup');
+      const passwordGroup  = document.getElementById('passwordGroup');
+      const emailError     = document.getElementById('emailError');
+      const showPasswordCheckbox = document.getElementById('showPassword');
+
+      /* Simple, permissive email pattern: something@something.tld */
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+      /* Toggle password visibility */
+      showPasswordCheckbox.addEventListener('change', function () {
+        passwordInput.type = this.checked ? 'text' : 'password';
+      });
+
+      /* Clear error state on input */
+      emailInput.addEventListener('input', function () {
+        emailGroup.classList.remove('error');
+      });
+
+      passwordInput.addEventListener('input', function () {
+        passwordGroup.classList.remove('error');
+      });
+
+      /* Validation + redirect to gyntar_landing.html */
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        let valid = true;
+
+        /* --- Email validation --- */
+        const emailVal = emailInput.value.trim();
+
+        if (emailVal === '') {
+          emailError.textContent = 'Enter your email address';
+          emailGroup.classList.add('error');
+          valid = false;
+        } else if (!EMAIL_RE.test(emailVal)) {
+          emailError.textContent = 'Enter a valid email address';
+          emailGroup.classList.add('error');
+          valid = false;
+        } else {
+          emailGroup.classList.remove('error');
+        }
+
+        /* --- Password validation --- */
+        if (passwordInput.value.trim() === '') {
+          passwordGroup.classList.add('error');
+          valid = false;
+        } else {
+          passwordGroup.classList.remove('error');
+        }
+
+        if (!valid) {
+          /* Focus the first field with an error */
+          if (emailGroup.classList.contains('error')) {
+            emailInput.focus();
+          } else {
+            passwordInput.focus();
+          }
+          return;
+        }
+
+        /* Optional: remember the email for the destination page */
+        try { localStorage.setItem('gyntra_email', emailVal); } catch (err) {}
+
+        const destination = 'gyntar_landing.html';
+        const btn = form.querySelector('.btn');
+        btn.textContent = 'Signing in…';
+        btn.disabled = true;
+
+        /* If opened as a popup, redirect the opener and close this window */
+        if (window.opener && !window.opener.closed) {
+          try {
+            window.opener.location.href = destination;
+          } catch (err) {
+            /* Cross-origin or blocked opener — fall back */
+            window.location.href = destination;
+            return;
+          }
+          window.close();
+        } else {
+          /* Normal tab: just go to the landing page */
+          window.location.href = destination;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

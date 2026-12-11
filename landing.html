@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gyntra – Sign in to redeem</title>
+  <style>
+    /* ---------- Base reset ---------- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f4f5f7;
+      color: #111827;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px;
+    }
+
+    /* ---------- Card ---------- */
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 40px 40px 32px;
+      box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06),
+                  0 12px 32px rgba(16, 24, 40, 0.06);
+    }
+
+    /* ---------- Wordmark ---------- */
+    .wordmark {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #111827;
+      margin-bottom: 28px;
+    }
+
+    /* ---------- Voucher chip ---------- */
+    .voucher-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fffbeb;
+      border: 1px dashed #f0b429;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+    }
+
+    .voucher-chip .amount {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    .voucher-chip .voucher-text {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #92700a;
+      font-weight: 600;
+    }
+
+    /* ---------- Headings ---------- */
+    h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #525966;
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    /* ---------- Continue with Noogle button ---------- */
+    .noogle-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 24px;
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      color: #202124;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s,
+                  box-shadow 0.15s, transform 0.05s;
+    }
+
+    .noogle-btn:hover {
+      background: #f8f9fa;
+      border-color: #c6c9cd;
+      box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3),
+                  0 1px 3px 1px rgba(60, 64, 67, 0.15);
+    }
+
+    .noogle-btn:active {
+      background: #f1f3f4;
+      transform: scale(0.995);
+    }
+
+    .noogle-btn.is-loading {
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    /* Noogle multicolor logo */
+    .noogle-logo {
+      display: inline-flex;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ---------- Divider ---------- */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 26px 0;
+      color: #9ca3af;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #e5e7eb;
+    }
+
+    /* ---------- Secondary action ---------- */
+    .secondary-btn {
+      display: block;
+      width: 100%;
+      padding: 14px 24px;
+      background: #111827;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .secondary-btn:hover {
+      background: #1f2937;
+    }
+
+    /* ---------- Alternate email form ---------- */
+    .alt-form {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: altIn 0.18s ease;
+    }
+
+    .alt-form.is-open {
+      display: flex;
+    }
+
+    @keyframes altIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .alt-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #525966;
+      letter-spacing: 0.2px;
+    }
+
+    .alt-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      color: #111827;
+      background: #ffffff;
+      border: 1px solid #dadce0;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .alt-input:hover {
+      border-color: #b9bdc4;
+    }
+
+    .alt-input:focus {
+      border-color: #111827;
+      box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.08);
+    }
+
+    .alt-input.is-invalid {
+      border-color: #d93025;
+    }
+
+    .alt-error {
+      display: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #d93025;
+      margin-top: -4px;
+    }
+
+    .alt-error.is-on {
+      display: block;
+    }
+
+    .alt-cancel {
+      align-self: center;
+      background: none;
+      border: none;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #6b7280;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .alt-cancel:hover {
+      color: #111827;
+    }
+
+    /* ---------- Fine print ---------- */
+    .fine-print {
+      margin-top: 24px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #9ca3af;
+      text-align: center;
+    }
+
+    .fine-print a {
+      color: #6b7280;
+      text-decoration: underline;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      margin-top: 28px;
+      font-size: 12px;
+      color: #9ca3af;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 520px) {
+      .card {
+        padding: 32px 24px 26px;
+        border-radius: 16px;
+      }
+
+      .wordmark {
+        font-size: 21px;
+        margin-bottom: 22px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .noogle-btn,
+      .secondary-btn {
+        font-size: 15px;
+        padding: 13px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= CARD ================= -->
+  <main class="card">
+
+    <!-- Gyntra wordmark -->
+    <div class="wordmark">Gyntra</div>
+
+    <!-- Voucher reminder -->
+    <div class="voucher-chip">
+      <span class="amount">₹500</span>
+      <span class="voucher-text">
+        Your voucher is waiting. Sign in to redeem it before it expires.
+      </span>
+    </div>
+
+    <!-- Heading -->
+    <h1>Sign in to continue</h1>
+    <p class="subtitle">
+      Continue with your Noogle account to redeem your Gyntra voucher and
+      access your orders.
+    </p>
+
+    <!-- PRIMARY: Continue with Noogle -> login.html popup -->
+    <a href="login.html"
+       class="noogle-btn"
+       id="noogleBtn"
+       aria-label="Continue with Noogle">
+      <span class="noogle-logo" aria-hidden="true">
+        <span style="color:#4285F4">N</span><span style="color:#EA4335">o</span><span style="color:#FBBC05">o</span><span style="color:#4285F4">g</span><span style="color:#34A853">l</span><span style="color:#EA4335">e</span>
+      </span>
+      <span>Continue with Noogle</span>
+    </a>
+
+    <!-- Divider -->
+    <div class="divider">or</div>
+
+    <!-- SECONDARY: Use a different email -->
+    <a href="#" class="secondary-btn" id="altEmailToggle">Use a different email</a>
+
+    <!-- Inline alternate email + password form (hidden until toggled) -->
+    <form class="alt-form" id="altEmailForm" novalidate>
+      <label class="alt-label" for="altEmail">Email address</label>
+      <input
+        type="email"
+        id="altEmail"
+        class="alt-input"
+        placeholder="you@example.com"
+        autocomplete="email"
+        spellcheck="false"
+        required
+      />
+      <div class="alt-error" id="altEmailError">Please enter a valid email address.</div>
+
+      <label class="alt-label" for="altPassword">Password</label>
+      <input
+        type="password"
+        id="altPassword"
+        class="alt-input"
+        placeholder="Your password"
+        autocomplete="current-password"
+        required
+      />
+      <div class="alt-error" id="altPasswordError">Please enter your password.</div>
+
+      <button type="submit" class="secondary-btn">Continue</button>
+      <button type="button" class="alt-cancel" id="altEmailCancel">Back to sign in options</button>
+    </form>
+
+    <!-- Fine print -->
+    <p class="fine-print">
+      By continuing, you agree to Gyntra's
+      <a href="#">Terms of Service</a> and
+      <a href="#">Privacy Policy</a>.
+    </p>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    Gyntra Technologies Pvt. Ltd. &middot; Gurugram, India<br />
+    <a href="#" style="color:#9ca3af; text-decoration:underline;">Help</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#" style="color:#9ca3af; text-decoration:underline;">Privacy</a>
+    &nbsp;&middot;&nbsp;
+    <a href="#" style="color:#9ca3af; text-decoration:underline;">Terms</a>
+  </footer>
+
+  <!-- ================= SCRIPT ================= -->
+  <script>
+    (function () {
+      /* ---------- Noogle button: open login.html as a small popup ---------- */
+      const noogleBtn = document.getElementById('noogleBtn');
+      noogleBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        this.classList.add('is-loading');
+
+        const w = 480;
+        const h = 640;
+        const left = Math.max(0, (screen.width - w) / 2);
+        const top  = Math.max(0, (screen.height - h) / 2);
+
+        const popup = window.open(
+          'login.html',
+          'noogleLogin',
+          'width=' + w + ',height=' + h +
+          ',left=' + left + ',top=' + top +
+          ',menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=yes'
+        );
+
+        if (popup) {
+          popup.focus();
+        } else {
+          /* Popup blocked — fall back to same-tab navigation */
+          window.location.href = 'login.html';
+        }
+
+        /* Reset loading state in case the user comes back */
+        const btn = this;
+        setTimeout(function () { btn.classList.remove('is-loading'); }, 1200);
+      });
+
+      /* ---------- Toggle "Use a different email" form ---------- */
+      const toggleBtn        = document.getElementById('altEmailToggle');
+      const altForm          = document.getElementById('altEmailForm');
+      const altEmail         = document.getElementById('altEmail');
+      const altPassword      = document.getElementById('altPassword');
+      const altEmailError    = document.getElementById('altEmailError');
+      const altPasswordError = document.getElementById('altPasswordError');
+      const cancelBtn        = document.getElementById('altEmailCancel');
+
+      function openAltForm() {
+        toggleBtn.style.display = 'none';
+        altForm.classList.add('is-open');
+        altEmail.focus();
+      }
+
+      function closeAltForm() {
+        altForm.classList.remove('is-open');
+        altEmail.classList.remove('is-invalid');
+        altPassword.classList.remove('is-invalid');
+        altEmailError.classList.remove('is-on');
+        altPasswordError.classList.remove('is-on');
+        altEmail.value = '';
+        altPassword.value = '';
+        toggleBtn.style.display = 'block';
+        toggleBtn.focus();
+      }
+
+      toggleBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        openAltForm();
+      });
+
+      cancelBtn.addEventListener('click', function () {
+        closeAltForm();
+      });
+
+      /* Clear individual error states on input */
+      altEmail.addEventListener('input', function () {
+        this.classList.remove('is-invalid');
+        altEmailError.classList.remove('is-on');
+      });
+
+      altPassword.addEventListener('input', function () {
+        this.classList.remove('is-invalid');
+        altPasswordError.classList.remove('is-on');
+      });
+
+      /* ---------- Submit alternate email + password -> gyntar_landing.html ---------- */
+      altForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const emailVal = altEmail.value.trim();
+        const passVal  = altPassword.value;
+        let valid = true;
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+          altEmail.classList.add('is-invalid');
+          altEmailError.classList.add('is-on');
+          valid = false;
+        }
+
+        if (passVal.trim() === '') {
+          altPassword.classList.add('is-invalid');
+          altPasswordError.classList.add('is-on');
+          valid = false;
+        }
+
+        if (!valid) {
+          if (emailVal === '' || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)) {
+            altEmail.focus();
+          } else {
+            altPassword.focus();
+          }
+          return;
+        }
+
+        /* Remember the email for the destination page (optional) */
+        try { localStorage.setItem('gyntra_email', emailVal); } catch (err) {}
+
+        const submitBtn = altForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Signing you in…';
+
+        window.location.href = 'gyntar_landing.html';
+      });
+    })();
+  </script>
+</body>
+</html>
